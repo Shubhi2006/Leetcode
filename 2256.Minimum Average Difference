@@ -1,0 +1,27 @@
+class Solution {
+    public int minimumAverageDifference(int[] nums) {
+        long left=0;
+        long right=0;
+        int lcount=0;
+        int rcount=0;
+        for(int i=0;i<nums.length;i++){
+            rcount++;
+            right+=nums[i];
+        }
+        long min=Integer.MAX_VALUE;
+        int index=0;
+        for(int j=0;j<nums.length;j++){
+            left+=nums[j];
+            lcount++;
+            right-=nums[j];
+            rcount--;
+            long abs=rcount==0?Math.abs(left/lcount-0):Math.abs(left/lcount-right/rcount);
+            if(abs<min){
+                min=abs;
+                index=j;
+            }
+
+        }
+        return index;
+    }
+}
